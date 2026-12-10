@@ -48,21 +48,6 @@ export declare class WasmEngine {
     initVoipStack: (selfJid: string, meUserJid: string, selfLid: string) => void;
     waitForVoipStackReady: () => Promise<void>;
     isVoipStackReady: () => boolean;
-    startGroupCall: (options: {
-        pnUserJids: string[];
-        lidUserJids: string[];
-        deviceJidsCsv: string[];
-        callId: string;
-        isVideo?: boolean;
-        groupJid: string;
-        isLightWeight?: boolean;
-        scheduleId?: string;
-        chatName?: string;
-        chatIcon?: string;
-        callFromUI?: number;
-        lobbyEntryType?: number;
-        username?: string;
-    }) => unknown;
     startCall: (options: {
         peerJid: string;
         peerPn: string;

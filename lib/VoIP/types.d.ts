@@ -27,17 +27,6 @@ export type CallOptions = {
     /** 0..4, default 1. */
     volume?: number;
 };
-/** Options for placing a group call (`VoipClient.callGroup(groupJid, opts)`). */
-export type GroupCallOptions = CallOptions & {
-    /** Peserta yang diundang (jid / nomor / objek peserta grup). Kosong = semua anggota grup selain bot. */
-    participants?: Array<string | { id?: string; lid?: string; phoneNumber?: string; jid?: string }>;
-    /** true = panggilan grup senyap (tanpa dering, anggota bergabung sendiri). */
-    lightweight?: boolean;
-    /** Maks peserta diundang, 1..31 (default 31). */
-    maxParticipants?: number;
-    /** Nama yang tampil di notifikasi panggilan (default subjek grup). */
-    chatName?: string;
-};
 /** Events emitted by an `ActiveCall`. */
 export type CallEvents = {
     ringing: () => void;
