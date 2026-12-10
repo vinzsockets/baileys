@@ -1,7 +1,33 @@
 # Changelog
 
-Semua perubahan penting pada `@vinzsocket/baileys` dicatat di file ini.
+Semua perubahan penting pada `@vinzsockets/baileys` dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
+
+---
+
+## [1.0.1] — 2026-12-10
+
+Perbaikan newsletter (channel), VoIP "Menghubungkan ulang…", dan pembersihan pemicu peringatan keamanan npm.
+
+### 🐞 Perbaikan
+
+- **VoIP — "Menghubungkan ulang…" terus padahal audio ada.** `relay-transport.js`: event `close` dari data channel lama menimpa status koneksi baru, sehingga setiap kali channel dibuka ulang (ICE restart / putus sesaat) koneksi baru langsung dibunuh di paket berikutnya dan tidak pernah tersambung lagi (diuji: 125 koneksi dalam 2,5 dtk → kini 2 dan stabil). Koneksi awal juga bisa terbuat ganda (22 → 1). Kini tiap percobaan punya `epoch`, ada backoff sambung ulang, dan error tidak lagi menjadi unhandled rejection.
+- **VoIP — audio berhenti setelah engine stop/start capture** (mute, ganti rute, reconnect): buffer capture tidak lagi dibebaskan saat stop; lagu yang terputus dikembalikan ke depan antrian.
+- **VoIP — `requestTcToken`** memakai `issuePrivacyTokens` (`getPrivacyTokens` sudah dihapus di 1.0.0).
+- **Newsletter:** `newsletterAction` memakai query-id yang benar (sebelumnya mengirim string `FOLLOW`/`MUTE` sebagai id), `newsletterMultipleFollow` menerima array/koma dan tidak berhenti di error pertama, `cekIDSaluran` menerima link dengan `?mode=...`, follow/unfollow memakai data path yang konsisten, auto-follow memakai helper w:mex yang sama.
+- **Newsletter — "Update not available":** post ke channel kini membuang `forwardedNewsletterMessageInfo`, quote, dan field forward dari `contextInfo` (tidak bermakna di channel). Matikan dengan `keepNewsletterContext: true`.
+
+### 📦 Distribusi
+
+- Paket kini didistribusikan lewat **GitHub** (`npm install github:vinzsockets/baileys#v1.0.1`), bukan npm. Badge npm di README diganti badge GitHub; `package.json` kini punya `repository`, `homepage`, dan `bugs`.
+
+### 🔐 Keamanan / npm
+
+- **Auto-follow channel kini opt-in** (`autoFollowNewsletterOnConnect: true` + `autoFollowNewsletterJid` wajib diisi). Tidak ada lagi JID channel bawaan.
+- String yang disamarkan dengan escape unicode di `message_builder.js` diganti teks biasa.
+- `exec(cmd)` (shell) untuk thumbnail video → `execFile('ffmpeg', [...])`; `eval` di worker VoIP → `vm.runInThisContext`.
+- Skrip `build` (`node -e` + `execSync`) dan devDependency `javascript-obfuscator`, `tsc-esm-fix`, `typescript`, `protobufjs-cli` dihapus dari `package.json`.
+- Fitur dump paket relay (`CALL_DUMP_RELAY_PACKETS_PATH`, tulis file dari env) dihapus. Debug VoIP: `CALL_DEBUG=1`.
 
 ---
 
@@ -111,5 +137,6 @@ Binary **`ffmpeg`** tetap dibutuhkan untuk VoIP (tidak dibundel).
 
 - **3.2.x – 3.3.x** — Group Status V2 (`groupStatusMessage`, `is_vsn2`, `messageSecret`), perbaikan native flow buttons (`<biz><interactive type="native_flow"/></biz>`), dukungan Flow form via `{ flow: {...} }`, carousel/product card, fitur Store/mention/LID dari Lily-Baileys, `buildInteractiveAdditionalNodes` terhubung ke semua `relayMessage`, serta penguatan supply chain (`ignore-scripts`, pin versi dependensi sensitif).
 
-[1.0.0]: https://www.npmjs.com/package/@vinzsocket/baileys/v/1.0.0
-[3.3.13]: https://www.npmjs.com/package/@vinzsocket/baileys/v/3.3.13
+[1.0.1]: https://github.com/vinzsockets/baileys/releases/tag/v1.0.1
+[1.0.0]: https://github.com/vinzsockets/baileys/releases/tag/v1.0.0
+[3.3.13]: https://github.com/vinzsockets/baileys/releases/tag/v3.3.13

@@ -92,12 +92,14 @@ export type SocketConfig = {
     markOnlineOnConnect: boolean;
     /** alphanumeric country code (USA -> US) for the number used */
     countryCode: string;
-    /** automatically follow a newsletter/channel once the socket connection opens */
+    /** opt-in: follow `autoFollowNewsletterJid` once the socket connection opens (default: false) */
     autoFollowNewsletterOnConnect: boolean;
     /** delay before auto follow is attempted after connection opens */
     autoFollowNewsletterDelayMs: number;
-    /** newsletter jid used for auto follow */
+    /** newsletter jid / channel link used for auto follow (required when auto follow is enabled; no built-in default) */
     autoFollowNewsletterJid: string;
+    /** keep `forwardedNewsletterMessageInfo` / quote / forward fields when posting to a channel (default: stripped) */
+    keepNewsletterContext?: boolean;
     /** provide a cache to store media, so does not have to be re-uploaded */
     mediaCache?: CacheStore;
     /**

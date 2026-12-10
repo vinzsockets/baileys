@@ -1,18 +1,23 @@
 {
-  "name": "@vinzsockets-baileys",
+  "name": "@vinzsockets/baileys",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Modded Baileys v3 with interactive message, album, newsletter, and VoIP support",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinzsockets/baileys.git"
+  },
+  "homepage": "https://github.com/vinzsockets/baileys#readme",
+  "bugs": {
+    "url": "https://github.com/vinzsockets/baileys/issues"
+  },
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "files": [
     "lib/**/*",
     "WAProto/**/*"
   ],
-  "scripts": {
-    "build": "node -e \"const{execSync:e}=require('child_process');try{e('npx tsc -P tsconfig.build.json',{stdio:'inherit'})}catch(x){};e('npx tsc-esm-fix --tsconfig=tsconfig.build.json --ext=.js',{stdio:'inherit'})\""
-  },
   "keywords": [
     "baileys",
     "whatsapp",
@@ -44,11 +49,7 @@
   "devDependencies": {
     "@types/node": "^20.9.0",
     "@types/ws": "^8.0.0",
-    "javascript-obfuscator": "^5.4.1",
-    "link-preview-js": "^3.0.0",
-    "protobufjs-cli": "^2.0.1",
-    "tsc-esm-fix": "^3.1.2",
-    "typescript": "^5.8.2"
+    "link-preview-js": "^3.0.0"
   },
   "peerDependencies": {
     "@roamhq/wrtc": "*",

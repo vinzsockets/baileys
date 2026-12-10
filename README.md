@@ -6,8 +6,8 @@
 
 ### Modded Baileys v3 — WebSocket Multi-Device WhatsApp API dengan Interactive Message, AI Rich Response, VoIP + Playlist, Album & Newsletter
 
-[![npm version](https://img.shields.io/npm/v/@vinzsockets/baileys?color=CB3837&logo=npm&logoColor=white&style=for-the-badge)](https://www.npmjs.com/package/@vinzsockets/baileys)
-[![npm downloads](https://img.shields.io/npm/dm/@vinzsockets/baileys?color=CB3837&logo=npm&logoColor=white&style=for-the-badge)](https://www.npmjs.com/package/@vinzsockets/baileys)
+[![Version](https://img.shields.io/github/package-json/v/vinzsockets/baileys?color=181717&logo=github&logoColor=white&style=for-the-badge)](https://github.com/vinzsockets/baileys)
+[![Stars](https://img.shields.io/github/stars/vinzsockets/baileys?color=181717&logo=github&logoColor=white&style=for-the-badge)](https://github.com/vinzsockets/baileys/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-339933?logo=node.js&logoColor=white&style=for-the-badge)](https://nodejs.org)
 [![ESM](https://img.shields.io/badge/ESM-only-F7DF1E?logo=javascript&logoColor=black&style=for-the-badge)](#)
@@ -73,7 +73,7 @@ Dibandingkan Baileys versi stok (upstream), `@vinzsockets/baileys` menambahkan m
 - **Sticker Pack custom**, **status mention**, **Group Story (swgc)**, **tabel/list/code block instan**, dan utilitas pelengkap lain.
 - **Basis keamanan Baileys 7.0.2** — seluruh patch keamanan upstream (verifikasi sertifikat Noise, validasi host media + cek MAC, proteksi SSRF link preview, dan lainnya) sudah digabung. Lihat [Keamanan](#-keamanan-patch-baileys-702).
 
-Paket ini didistribusikan sebagai **runtime terkompilasi** (folder `lib/`) beserta artefak protobuf (`WAProto/`), dan dirancang untuk dipakai langsung lewat npm maupun sebagai dependency di ekosistem bot seperti **Harps-MD**.
+Paket ini didistribusikan sebagai **runtime terkompilasi** (folder `lib/`) beserta artefak protobuf (`WAProto/`), dan dirancang untuk dipakai langsung lewat GitHub maupun sebagai dependency di ekosistem bot seperti **Harps-MD**.
 
 > ℹ️ **Soal asal-usul kode**: proyek ini berbasis [`WhiskeySockets/Baileys`](https://github.com/WhiskeySockets/Baileys) (MIT) dengan modul tambahan dari sejumlah kontributor komunitas. Daftar lengkapnya ada di bagian [Kredit](#-kredit). Modul *Interactive Message Builder* membawa watermark pembuat aslinya di dalam kode dan **tidak boleh dihapus**.
 
@@ -136,16 +136,44 @@ Ringkasan singkat — detail lengkap ada di [CHANGELOG.md](CHANGELOG.md).
 
 ## 📦 Instalasi
 
+Paket ini didistribusikan lewat **GitHub** (bukan npm). Pasang langsung dari repository:
+
 ```bash
-npm install @vinzsockets/baileys
+npm install github:vinzsockets/baileys
+```
+
+Pin ke versi/tag tertentu supaya build bisa diulang:
+
+```bash
+npm install github:vinzsockets/baileys#v1.0.1
 ```
 
 Atau dengan Yarn / pnpm:
 
 ```bash
-yarn add @vinzsockets/baileys
+yarn add github:vinzsockets/baileys#v1.0.1
 # atau
-pnpm add @vinzsockets/baileys
+pnpm add github:vinzsockets/baileys#v1.0.1
+```
+
+Lewat `package.json` (nama paket tetap `@vinzsockets/baileys`, jadi `import` tidak berubah):
+
+```json
+{
+  "dependencies": {
+    "@vinzsockets/baileys": "github:vinzsockets/baileys#v1.0.1"
+  }
+}
+```
+
+Kalau bot-mu masih mengimpor nama lama `@vinzsocket/baileys`, pakai alias supaya kode tidak perlu diubah:
+
+```json
+{
+  "dependencies": {
+    "@vinzsocket/baileys": "github:vinzsockets/baileys#v1.0.1"
+  }
+}
 ```
 
 ### Dependency wajib (otomatis ter-install)
@@ -354,10 +382,10 @@ sock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
 | `customUploadHosts` | array | `[]` | Host upload media kustom |
 | `agent` / `fetchAgent` | `Agent` | – | Proxy untuk WebSocket / HTTP fetch |
 | `options` | `RequestInit` | `{}` | Opsi tambahan fetch |
-| `autoFollowNewsletterOnConnect` | `boolean` | **`true`** | Otomatis follow channel tertentu saat konek (lihat catatan di bawah) |
-| `autoFollowNewsletterJid` / `autoFollowNewsletterDelayMs` | `string` / `number` | channel bawaan / `90000` | JID channel & delay auto-follow |
+| `autoFollowNewsletterOnConnect` | `boolean` | `false` | Opt-in: follow `autoFollowNewsletterJid` saat konek |
+| `autoFollowNewsletterJid` / `autoFollowNewsletterDelayMs` | `string` / `number` | `''` / `90000` | JID channel (wajib bila auto-follow aktif) & delay |
 
-> ⚠️ **Catatan transparansi:** secara default fork ini mem-follow satu channel WhatsApp bawaan 90 detik setelah koneksi terbuka. Kalau tidak menginginkannya, set `autoFollowNewsletterOnConnect: false`.
+> ℹ️ Auto-follow channel **nonaktif secara default**. Aktifkan hanya untuk akunmu sendiri: `autoFollowNewsletterOnConnect: true` + `autoFollowNewsletterJid: '...@newsletter'`.
 
 ```js
 import pino from 'pino'
@@ -1433,7 +1461,7 @@ Pengirim frame berjalan terus dan mengirim hening di sela lagu. Kamu mengisi ant
 Memakai protokol panggilan WhatsApp apa adanya (bukan eksploit), tapi tetap tunduk pada Terms of Service WhatsApp/Meta. Jangan dipakai untuk spam call.
 
 **Apakah library ini mem-follow channel secara otomatis?**
-Default-nya ya (`autoFollowNewsletterOnConnect: true`). Matikan dengan `autoFollowNewsletterOnConnect: false`.
+Tidak. Default-nya nonaktif; hanya jalan bila kamu set `autoFollowNewsletterOnConnect: true` dan mengisi `autoFollowNewsletterJid`.
 
 ## 📝 Changelog
 
